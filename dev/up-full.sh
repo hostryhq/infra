@@ -305,9 +305,9 @@ launch() { # name [args]: start in the background, pid in run/, log in logs/
 alive() { [ -f "$run/$1.pid" ] && kill -0 "$(cat "$run/$1.pid")" 2>/dev/null; }
 
 wait_healthy() { # name: true when /healthz answers within 60 s
-  local i port
+  local port
   port="$(service_port "$1")"
-  for i in $(seq 1 60); do
+  for _ in $(seq 1 60); do
     if curl -fsS -o /dev/null "http://127.0.0.1:$port/healthz" 2>/dev/null; then return 0; fi
     alive "$1" || return 1
     sleep 1
